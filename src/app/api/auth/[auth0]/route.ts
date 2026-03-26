@@ -1,4 +1,4 @@
-import { handleAuth, handleLogin, handleCallback, handleLogout } from '@auth0/nextjs-auth0'
+import { handleAuth, handleLogin, handleLogout, handleCallback } from '@auth0/nextjs-auth0'
 
 export const GET = handleAuth({
   login: handleLogin({
@@ -6,6 +6,10 @@ export const GET = handleAuth({
       scope: 'openid profile email',
     },
   }),
-  callback: handleCallback(),
-  logout: handleLogout(),
+  logout: handleLogout({ returnTo: '/' }),
+  callback: handleCallback({
+    afterCallback: (_req: any, session: any) => session,
+  }),
 })
+
+export const POST = GET

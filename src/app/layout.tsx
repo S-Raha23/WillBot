@@ -23,7 +23,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <UserProvider>{children}</UserProvider>
+        <UserProvider>
+          {children}
+        </UserProvider>
       </body>
     </html>
   )

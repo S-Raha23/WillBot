@@ -1,8 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    serverActions: true,
-  },
+  // serverActions are stable in Next.js 14 — no experimental flag needed
 }
 
 module.exports = nextConfig
